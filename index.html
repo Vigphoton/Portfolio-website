@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vignesh Portfolio</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial;
+    background-color: #f4f4f4;
+}
+
+/* HEADER WITH CLOUD BACKGROUND */
+header {
+    background: 
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+        url('cloud-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* optional subtle glow (can keep or remove) */
+header::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0, 123, 255, 0.2);
+    filter: blur(120px);
+    top: -50px;
+    left: -50px;
+}
+
+/* CONTAINER (UNCHANGED) */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    width: 80%;
+    margin: auto;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+/* TEXT (UNCHANGED) */
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #ccc;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.buttons a {
+    text-decoration: none;
+    color: white;
+    background: #007bff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.buttons a:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* PROFILE IMAGE */
+.header-image img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+}
+
+/* CONTAINER */
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+/* SECTION (UNCHANGED - ORIGINAL LOOK) */
+.section {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+/* DARK MODE (KEEP SIMPLE) */
+.dark {
+    background-color: #121212;
+    color: white;
+}
+
+.dark .section {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark header {
+    background: linear-gradient(135deg, #000, #222);
+}
+
+.dark .card {
+    background: #1e1e1e;
+}
+
+.dark .skill-box {
+    background: #333;
+}
+
+/* DARK BUTTON */
+.dark-toggle {
+    padding: 10px 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.dark-toggle:hover {
+    background: #0056b3;
+}
+
+/* SKILLS */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-box {
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.skill-box:hover {
+    transform: scale(1.05);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+    max-height: 80%;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+/* EXPERIENCE */
+.experience-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f7f7f7;
+}
+
+.exp-content {
+    display: none;
+    padding: 15px;
+    background: #fff;
+}
+
+.experience-item:hover {
+    box-shadow: 0px 0px 10px #007bff;
+}
+
+/* PROJECTS */
+.projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    width: 45%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 0px 10px gray;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0px 0px 20px #007bff;
+}
+
+/* IMAGE */
+.card-img {
+    position: relative;
+}
+
+.card-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card-img:hover .overlay {
+    opacity: 1;
+}
+
+/* OVERLAY BUTTON */
+.overlay a {
+    background: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* CONTENT */
+.card-content {
+    padding: 15px;
+}
+
+/* TAGS */
+.tags span {
+    background: #eee;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .card {
+        width: 100%;
+    }
+}
+
+/* TYPING CURSOR */
+#typing::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% {opacity: 1;}
+    50% {opacity: 0;}
+    100% {opacity: 1;}
+}
+    </style>
+</head>
+
+<body>
+    
+<header>
+    <div class="header-container">
+
+        <div>
+            <h1 id="typing"></h1>
+            <p>Aspiring DevOps Engineer</p>
+            
+            <div class="buttons">
+                <a href="Resume.pdf" download><i class="fas fa-download"></i> Download Resume</a>
+                <a href="https://github.com/Vigphoton"><i class="fab fa-github"></i> GitHub</a>
+                
+                <!-- DARK MODE BUTTON -->
+                <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+            </div>
+        </div>
+
+        <div class="header-image">
+            <img src="myphoto.jpg">
+        </div>
+
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ABOUT -->
+    <div class="section" data-aos="fade-up">
+        <h2>About Me</h2>
+        <p>Aspiring DevOps Engineer with hands-on experience in AWS, Docker, Jenkins, and CI/CD pipelines. 
+            Passionate about automation, cloud infrastructure, and building scalable systems.</p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section" data-aos="fade-up">
+        <h2>Skills</h2>
+        <div class="skills-container">
+
+    <div class="skill-box" onclick="showCert('networking')">
+        <i class="fas fa-network-wired"></i> Networking
+    </div>
+
+    <div class="skill-box" onclick="showCert('ad')">
+        <i class="fas fa-users-cog"></i> Active Directory
+    </div>
+
+    <div class="skill-box" onclick="showCert('linux')">
+        <i class="fas fa-server"></i> Linux
+    </div>
+
+    <div class="skill-box" onclick="showCert('aws')">
+        <i class="fas fa-cloud"></i> AWS
+    </div>
+
+    <div class="skill-box" onclick="showCert('docker')">
+        <i class="fab fa-docker"></i> Docker
+    </div>
+
+    <div class="skill-box" onclick="showCert('cicd')">
+        <i class="fas fa-code-branch"></i> CI/CD
+    </div>
+
+    <div class="skill-box" onclick="showCert('k8s')">
+        <i class="fas fa-dharmachakra"></i> Kubernetes
+    </div>
+
+</div>
+    </div>
+    <!-- PROFESSIONAL EXPERINCE -->
+    <div class="section" data-aos="fade-up">
+    <h2>Professional Experience</h2>
+
+    <div class="experience-item" onclick="toggleExp(this)">
+        <div class="exp-header">
+            <h3>Photon Interactive Pvt Ltd - Executive Infrastructure (Networking)</h3>
+            <span>2025 - Present</span>
+        </div>
+
+        <div class="exp-content">
+            <ul>
+                <li>Built CI/CD pipelines using Jenkins.</li>
+                <li>Deployed applications on AWS (EC2, S3).</li>
+                <li>Containerized apps using Docker.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="experience-item" onclick="toggleExp(this)">
+        <div class="exp-header">
+            <h3>Telekonnectors Pvt Ltd - Application Engineer (Networking)</h3>
+            <span>2024 - 2025</span>
+        </div>
+
+        <div class="exp-content">
+            <ul>
+                <li>Worked on cloud infrastructure setup.</li>
+                <li>Handled IAM and security configurations.</li>
+                <li>Monitored applications using CloudWatch.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<!-- PROJECTS -->
+    <div class="section" data-aos="fade-up">
+        <h2>Projects</h2>
+
+        <div class="projects">
+
+            <!-- PROJECT 1 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="cicd.png">
+                    <div class="overlay">
+                        <a href="https://github.com/yourusername/project1">GitHub</a>
+                        <a href="#">Live</a>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h3>CI/CD Pipeline</h3>
+                    <p>Automated build and deployment using Jenkins.</p>
+
+                    <div class="tags">
+                        <span>Jenkins</span>
+                        <span>GitHub</span>
+                        <span>CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="aws.png">
+                    <div class="overlay">
+                        <a href="https://github.com/yourusername/project2">GitHub</a>
+                        <a href="#">Live</a>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h3>AWS Deployment</h3>
+                    <p>Deployed application on cloud infrastructure.</p>
+
+                    <div class="tags">
+                        <span>AWS</span>
+                        <span>EC2</span>
+                        <span>S3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="docker.png">
+                    <div class="overlay">
+                        <a href="https://github.com/yourusername/project3">GitHub</a>
+                        <a href="#">Live</a>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h3>Docker Project</h3>
+                    <p>Containerized application using Docker.</p>
+
+                    <div class="tags">
+                        <span>Docker</span>
+                        <span>Containers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="kubernetes.png">
+                    <div class="overlay">
+                        <a href="https://github.com/yourusername/project4">GitHub</a>
+                        <a href="#">Live</a>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <h3>Kubernetes Deployment</h3>
+                    <p>Deployed containerized application using Kubernetes.</p>
+
+                    <div class="tags">
+                        <span>Kubernetes</span>
+                        <span>Pods</span>
+                        <span>Cluster</span>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- projects -->
+    </div> <!-- section -->
+
+    <!-- CONTACT -->
+    <div class="section contact">
+        <h2>Contact</h2>
+
+    <p>
+       <i class="fas fa-envelope"></i>
+       <a href="mailto:vigneshalbert04112@gmail.com">vigneshalbert04112@gmail.com</a>
+   </p>
+
+   <p>
+       <i class="fas fa-phone"></i>
+       <a href="tel:+919500353973">+91 9500353973</a>
+    </p>
+
+    <p>
+      <i class="fab fa-linkedin"></i>
+      <a href="https://www.linkedin.com/in/vignesh04112">LinkedIn</a>
+   </p>
+</div>
+
+</div> <!-- container -->
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+<!-- Dark mode script -->
+  <script>
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
+<script>
+const text = "Vignesh Albert ";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+typeEffect();
+</script>
+
+<script>
+function showCert(skill) {
+    const modal = document.getElementById("certModal");
+    const img = document.getElementById("certImage");
+
+    if (skill === "networking") {
+        img.src = "networking-cert.jpg";
+    } 
+    else if (skill === "ad") {
+        img.src = "ad-cert.jpg";
+    } 
+    else if (skill === "linux") {
+        img.src = "linux-cert.jpg";
+    } 
+    else if (skill === "aws") {
+        img.src = "aws-cert.jpg";
+    } 
+    else if (skill === "docker") {
+        img.src = "docker-cert.jpg";
+    } 
+    else if (skill === "cicd") {
+        img.src = "cicd-cert.jpg";
+    } 
+    else if (skill === "k8s") {
+        img.src = "kubernetes-cert.jpg";
+    }
+
+    modal.style.display = "block";
+}
+</script>
+
+<script>
+function toggleExp(element) {
+    const content = element.querySelector(".exp-content");
+
+    if (content.style.display === "block") {
+        content.style.display = "none";
+    } else {
+        content.style.display = "block";
+    }
+}
+</script>
+
+</script>
+<!-- CERTIFICATE MODAL -->
+   <div id="certModal" class="modal">
+      <span class="close" onclick="closeCert()">&times;</span>
+      <img class="modal-content" id="certImage">
+   </div>
+</script>
+
+<script>
+function closeCert() {
+    document.getElementById("certModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
